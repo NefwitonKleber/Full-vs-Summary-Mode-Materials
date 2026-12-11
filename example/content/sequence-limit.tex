@@ -1,0 +1,73 @@
+
+\section{Limite de uma sequência}
+
+\begin{definition}[Sequências]
+    Dizemos que $x_n = f(n), \forall n \in \N$ é uma sequência e a denotamos por $(x_n)$, $(x_n)_{n \in \N}$ ou $(x_1, x_2, \dots, x_n, \dots)$.
+    Dizemos ainda que $(x_n)$ é uma sequência em $\R$ quando a imagem da $f$ é um subconjunto de $\R$.
+    Diremos que duas sequências $(x_n)$ e $(y_n)$ são iguais quando $x_n = y_n, \forall n \in \N$.
+\end{definition}
+
+\begin{fsmmforceinsummary}
+    \begin{remark}
+        Note que $(x_1, x_2, \dots, x_n, \dots)$ possui ``$\dots$'' ao final, isso nos permite diferenciar uma sequência de uma $n$-upla.
+    \end{remark}    
+\end{fsmmforceinsummary}
+
+\begin{definition}[Sequências Limitadas]
+    Diremos que $(x_n)$ é uma sequência limitada superiormente (inferiormente) quando $\exists c \in \R$ tal que $x_n \leq c$ ($x_n \geq c$), $\forall n \in \N$.
+    Diremos ainda que $(x_n)$ é limitada quando é limitada tanto superiormente quanto inferiormente, ou, equivalentemente, $\exists k \in \R$ tal que $\abs{x_n} \leq k, \forall n \in \N$.
+\end{definition}
+
+\begin{definition}[Subsequências]
+    Dada uma sequência $(x_n)$, diremos que $(x_{n_k})_{k \in \N'}$, com $\N' = \{ n_1 < n_2 < \dots n_k < \dots \}$ é uma subsequência\footnote{Note que a subsequência também pode ser vista como uma sequência.} de $(x_n)$, definida a partir da restrição da sequência original aos índices presentes em $\N'$, isto é, o $k$-ésimo termo da sequência $(x_{n_k})_{k \in \N'}$ é o $n_k$-ésimo termo da sequência $(x_n)$.
+\end{definition}
+
+\begin{definition}[Limite de uma sequência]
+    Diremos que $(x_n)$ possui um limite se, $\forall \varepsilon > 0$, $\exists n_0 \in \N$ tal que, se, para todo $n > n_0$ (ou $n \geq n_0' = n_0 + 1$), vale que $\abs{x_n - L} < \varepsilon$, e denotaremos por $L = \lim (x_n)$, $L = \lim x_n$ ou $x_n \to L$.
+    Dizemos ainda que uma sequência é dita \textit{convergente} quando possui um limite e dita \textit{divergente}, caso contrário.
+\end{definition}
+
+\begin{fsmmforceinsummary}
+    \begin{remark}
+        Podemos ver a definição de limite de uma sequência a partir também do intervalo aberto dado pela desigualdade $L - \varepsilon < x_n < L + \varepsilon$, isto é, $(L - \varepsilon, L + \varepsilon)$.
+        Enxergar o limite dessa forma poderá ser útil em algumas situações.
+    \end{remark}
+\end{fsmmforceinsummary}
+
+\begin{theorem}[Unicidade do limite de uma sequência]
+    Se $(x_n)$ é convergente, então seu limite é único.
+\end{theorem}
+\begin{proof}
+    De fato, suponha, por contradição, que existam dois limites, $M$ e $N$.
+    Nesse caso, podemos ver os limites como $x_n \in (M - \varepsilon, M + \varepsilon) = I_M$ e $x_n \in (N - \varepsilon, N + \varepsilon) = I_N$ para todo $n$ a partir de algum $n_0 \in \N$.
+    Veja que, do fato de $M \not= N$, sempre existe um $\varepsilon > 0$ tal que $I_M \cap I_N = \emptyset$, logo, se $x_n \in I_M$, $x_n \notin I_N$ e vice-versa, donde temos um absurdo pela definição de limite.
+    Portanto, vale que se $(x_n)$ é convergente, seu limite é único.
+\end{proof}
+
+\begin{theorem}[Convergência e subsequências]
+    Se $\lim (x_n) = L$, então, $\lim (x_{n_k})_{k \in \N'} = L$ para qualquer subsequência de $(x_n)$.
+\end{theorem}
+\begin{proof}
+    De fato, se $\lim (x_n) = L$, temos que, $\forall \varepsilon > 0$, existe um $n_0 \in \N$ tal que, se $n > n_0$, então $\abs{x_n - L} < \varepsilon$.
+    Mas, uma vez que $\N' \subseteq \N$, temos que $n  =n_k > n_0$ também temos que $\abs{x_{n_k} - L} < \varepsilon$, donde segue que $\lim (x_{n_k})_{k \in \N'} = L$.
+\end{proof}
+
+\begin{theorem}[Toda sequência convergente é limitada]
+    Seja $(x_n)$ uma sequência convergente, então $(x_n)$ é limitada.
+\end{theorem}
+\begin{proof}
+    De fato, seja $L = \lim (x_n)$, a partir de um $n_0 \in \N$, temos que $x_n \in (L - \varepsilon, L + \varepsilon)$ para um $\varepsilon > 0$.
+    Seja $S = \{ x_1, x_2, \dots, x_{n_0}, L - \varepsilon, L + \varepsilon \}$ um subconjunto de $\R$.
+    Veja que $x_n \in [\min S, \max S], \forall n \in \N$, donde segue que $(x_n)$ é limitada.
+\end{proof}
+
+\begin{fsmmquestion}{Elon Lages Lima}{Vol. 1, 12º Ed.}{Modificação do exemplo 1 do capítulo 3.}
+    Existe um intervalo $I \subseteq \R$ tal que, para $a \in I$, a sequência $(a, a^2, \dots, a^n, \dots)$ é limitada?
+    Se sim, qual?
+    Nesse intervalo, a sequência é convergente?
+\end{fsmmquestion}
+
+\begin{fsmmquestion}{Elon Lages Lima}{Vol. 1, 12º Ed.}{Modificação do exemplo 3 do capítulo 3.}
+    A sequência $(x_n)$ dada por $x_n = 1 + (-1)^{n}$ é convergente?
+    Justifique.
+\end{fsmmquestion}
